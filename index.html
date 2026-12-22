@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Олег — Telegram-боты и мини-приложения</title>
+<meta name="description" content="Делаю Telegram-ботов и мини-приложения: рутинные таблицы и подсчёты превращаются в одно сообщение и понятный экран.">
+<meta property="og:title" content="Олег — делаю ботов">
+<meta property="og:description" content="Telegram-боты и мини-приложения. Пример работы — бот «Зарплата» для учёта смен курьера.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e4e4e2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23363636'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black' font-size='38' fill='%23ffe03a'>О</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#work">К работам</a>
+<div class="shell">
+  <nav class="nav" aria-label="Разделы">
+    <a class="logo" href="#top">ОЛЕГ</a>
+    <a href="#work">Работы</a><a href="#services">Что делаю</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
+    <span class="sp"></span>
+    <a class="go" href="#contact">Обсудить задачу</a>
+    <a class="tg" href="https://t.me/olegpay" aria-label="Написать в Telegram">✈</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <svg class="loop" viewBox="0 0 1100 500" aria-hidden="true"><path d="M60 330 C 220 470, 470 430, 520 300 C 560 190, 420 160, 380 250 C 330 360, 560 420, 700 300 C 820 200, 940 120, 1040 190"/></svg>
+    <div class="badge b1">Смена за 5 секунд</div>
+    <div class="badge b2">Telegram Mini App</div>
+    <div class="badge b3">449 автотестов</div>
+    <div class="disc" aria-hidden="true"><img src="assets/zp/app-home.webp" alt=""></div>
+    <div>
+      <span class="eyebrow">Рутина заканчивается здесь</span>
+      <h1 class="word" aria-label="Делаю ботов"><span class="row" data-letters>Делаю</span><span class="row" data-letters>ботов</span></h1>
+      <p class="sub">Telegram-боты и мини-приложения под вашу задачу</p>
+      <div class="cta"><a class="btn y" href="#work">Смотреть работу</a><a class="btn w" href="https://t.me/olegpay">Написать в Telegram</a></div>
+    </div>
+  </header>
+
+  <section id="work" class="show reveal" aria-labelledby="work-title">
+    <div>
+      <h2 id="work-title">Бот «Зарплата»</h2>
+      <p id="slide-text">Вся неделя на одном экране: чистыми, всего, сколько осталось до премии.</p>
+    </div>
+    <div class="stage" id="stage">
+      <img class="shot on" src="assets/zp/app-home.webp" alt="Главный экран приложения">
+      <img class="shot" src="assets/zp/chat.webp" alt="Смена одним сообщением в чате">
+      <img class="shot" src="assets/zp/chart.webp" alt="Столбики: эта неделя против прошлой">
+    </div>
+    <div class="side">
+      <div class="chips" role="group" aria-label="Экран">
+        <button aria-pressed="true">Главная</button><button aria-pressed="false">Чат</button><button aria-pressed="false">Статистика</button>
+      </div>
+      <p>Курьер пишет «11 28 96 2» — бот считает заработок, бензин и чистую прибыль. Несколько пользователей, у каждого своё.</p>
+      <div class="price">5 секунд на смену</div>
+      <div class="arrows"><button aria-label="Назад" data-dir="-1">←</button><button aria-label="Вперёд" data-dir="1">→</button></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </section>
+  <p class="note">Цифры на экранах бота — пример.</p>
+
+  <section class="ticker" aria-hidden="true"><div class="track">
+    <span>Что делаю</span><i class="chip"></i><span>Боты</span><i class="chip"></i><span>Мини-приложения</span><i class="chip"></i><span>Отчёты</span><i class="chip"></i>
+    <span>Что делаю</span><i class="chip"></i><span>Боты</span><i class="chip"></i><span>Мини-приложения</span><i class="chip"></i><span>Отчёты</span><i class="chip"></i>
+  </div></section>
+
+  <section id="services" class="grid" aria-label="Что делаю">
+    <div class="tile reveal"><span class="n">01</span><div><h3>Telegram-боты</h3><p>Принимают сообщения, считают, напоминают, присылают отчёты.</p></div></div>
+    <div class="tile reveal"><span class="n">02</span><div><h3>Мини-приложения</h3><p>Экраны с графиками прямо в Telegram, ничего не нужно ставить.</p></div></div>
+    <div class="tile reveal"><span class="n">03</span><div><h3>Таблица → бот</h3><p>Переношу учёт из Excel или Google-таблиц со всей историей.</p></div></div>
+    <div class="tile reveal"><span class="n">04</span><div><h3>Отчёты</h3><p>Excel по кнопке, итоги недели в чат, синхронизация с таблицей.</p></div></div>
+  </section>
+
+  <section class="promo reveal" aria-labelledby="promo-title">
+    <h2 id="promo-title"><span class="tag">Идея</span>Покажите <span class="faces" aria-hidden="true"><b>₽</b><b>%</b><b>Σ</b><b>✓</b></span> свою таблицу и получите <em class="word-y">бота</em></h2>
+    <p>Если вы что-то каждый день считаете руками — смены, заказы, расходы, — это можно отдать боту. Пришлите таблицу, и я скажу, как её автоматизировать.</p>
+  </section>
+
+  <section id="about" class="about reveal" aria-labelledby="about-title">
+    <h2 id="about-title">Обо мне</h2>
+    <div>
+      <p>Начал с собственной проблемы: каждую неделю вечер уходил на таблицу — смены, заказы, километры, бензин. Сделал бота, и теперь смена записывается одним сообщением, а всё остальное он считает сам.</p>
+      <p>Так и работаю с задачами: смотрю, что вы делаете руками, и превращаю это в бота или мини-приложение в Telegram — без лишних программ и сложных настроек. Пишу понятно, проверяю расчёты тестами и довожу до результата, которым удобно пользоваться каждый день.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <h2>Есть задача?<br>Напишите мне</h2>
+    <a class="btn" href="https://t.me/olegpay">Написать в Telegram</a>
+    <small>© 2026 Олег</small>
+  </section>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
