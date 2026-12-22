@@ -47,12 +47,12 @@
   <section id="work" class="show reveal" aria-labelledby="work-title">
     <div>
       <h2 id="work-title">Бот «Зарплата»</h2>
-      <p id="slide-text">Вся неделя на одном экране: чистыми, всего, сколько осталось до премии.</p>
+      <p class="slide-text">Вся неделя на одном экране: чистыми, всего, сколько осталось до премии.</p>
     </div>
-    <div class="stage" id="stage">
-      <img class="shot on" src="assets/zp/app-home.webp" alt="Главный экран приложения">
-      <img class="shot" src="assets/zp/chat.webp" alt="Смена одним сообщением в чате">
-      <img class="shot" src="assets/zp/chart.webp" alt="Столбики: эта неделя против прошлой">
+    <div class="stage">
+      <img class="shot on" src="assets/zp/app-home.webp" alt="Главный экран приложения" data-text="Вся неделя на одном экране: чистыми, всего, сколько осталось до премии.">
+      <img class="shot" src="assets/zp/chat.webp" alt="Смена одним сообщением в чате" data-text="Смена — одним сообщением: бот сразу отвечает, сколько начислено и сколько ушло на бензин.">
+      <img class="shot" src="assets/zp/chart.webp" alt="Столбики: эта неделя против прошлой" data-text="Статистика: эта неделя против прошлой, «месяцы» и рекорды за всё время.">
     </div>
     <div class="side">
       <div class="chips" role="group" aria-label="Экран">
@@ -65,6 +65,66 @@
     <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </section>
   <p class="note">Цифры на экранах бота — пример.</p>
+
+  <section id="nail" class="show tall reveal" aria-labelledby="nail-title">
+    <div>
+      <h2 id="nail-title">Запись на маникюр</h2>
+      <p class="slide-text">Клиент открывает бота и сразу видит услуги с ценами — без звонков и переписки в директе.</p>
+    </div>
+    <div class="stage">
+      <img class="shot on" src="assets/nail/booking.webp" alt="Бот салона: приветствие и список услуг с ценами" data-text="Клиент открывает бота и сразу видит услуги с ценами — без звонков и переписки в директе." loading="lazy">
+      <img class="shot" src="assets/nail/time.webp" alt="Выбор дня и свободного времени" data-text="Бот показывает только свободные окна: занятое время и выходные он скрывает сам." loading="lazy">
+      <img class="shot" src="assets/nail/done.webp" alt="Подтверждение записи и напоминание" data-text="Запись подтверждена, а за день и за 2 часа бот сам напомнит — меньше «забыла, не пришла»." loading="lazy">
+      <img class="shot" src="assets/nail/master.webp" alt="Уведомление мастеру и расписание на неделю" data-text="Мастеру сразу приходит новая запись, а по команде — расписание на неделю с выручкой." loading="lazy">
+    </div>
+    <div class="side">
+      <div class="chips" role="group" aria-label="Экран"><button aria-pressed="true">Услуги</button><button aria-pressed="false">Время</button><button aria-pressed="false">Запись</button><button aria-pressed="false">Мастеру</button></div>
+      <p>Бот записи для мастера или салона: услуги, свободное время, напоминания клиентам, отмена в один клик и расписание для мастера.</p>
+      <div class="price">Запись за минуту</div>
+      <div class="arrows"><button aria-label="Назад" data-dir="-1">←</button><button aria-label="Вперёд" data-dir="1">→</button></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section id="electric" class="show tall reveal" aria-labelledby="electric-title">
+    <div>
+      <h2 id="electric-title">Калькулятор электрика</h2>
+      <p class="slide-text">Клиент отвечает на 5–6 вопросов кнопками: объект, работы, площадь, стены. Шкала показывает, сколько осталось.</p>
+    </div>
+    <div class="stage">
+      <img class="shot on" src="assets/electric/quiz.webp" alt="Квиз: вопросы по шагам с кнопками" data-text="Клиент отвечает на 5–6 вопросов кнопками: объект, работы, площадь, стены. Шкала показывает, сколько осталось." loading="lazy">
+      <img class="shot" src="assets/electric/estimate.webp" alt="Предварительный расчёт стоимости" data-text="Сразу — примерная цена работ и материалов и из чего она складывается. Дальше — запись на бесплатный замер." loading="lazy">
+      <img class="shot" src="assets/electric/lead.webp" alt="Заявка мастеру со всеми ответами клиента" data-text="Мастер получает готовую заявку: имя, телефон, расчёт и все ответы. Срочные помечены 🔥." loading="lazy">
+    </div>
+    <div class="side">
+      <div class="chips" role="group" aria-label="Экран"><button aria-pressed="true">Вопросы</button><button aria-pressed="false">Расчёт</button><button aria-pressed="false">Заявка</button></div>
+      <p>Квиз-калькулятор для мастера: клиент сам узнаёт примерную цену, а мастер получает «тёплую» заявку, где уже всё понятно.</p>
+      <div class="price">Цена за 1 минуту</div>
+      <div class="arrows"><button aria-label="Назад" data-dir="-1">←</button><button aria-label="Вперёд" data-dir="1">→</button></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <section id="cafe" class="show tall reveal" aria-labelledby="cafe-title">
+    <div>
+      <h2 id="cafe-title">Меню кофейни</h2>
+      <p class="slide-text">Меню прямо в Telegram: фото, категории, хиты и новинки, поиск. Ничего не нужно скачивать.</p>
+    </div>
+    <div class="stage">
+      <img class="shot on" src="assets/cafe/menu.webp" alt="Мини-приложение: меню с фото, категориями и фильтрами" data-text="Меню прямо в Telegram: фото, категории, хиты и новинки, поиск. Ничего не нужно скачивать." loading="lazy">
+      <img class="shot" src="assets/cafe/item.webp" alt="Карточка напитка: объём и молоко" data-text="Объём, молоко, количество — цена пересчитывается сразу." loading="lazy">
+      <img class="shot" src="assets/cafe/cart.webp" alt="Корзина: время самовывоза и комментарий" data-text="Корзина: когда заберёте и комментарий для бариста. Заказ — в одно нажатие." loading="lazy">
+      <img class="shot" src="assets/cafe/barista.webp" alt="Заказ у бариста и уведомления клиенту" data-text="Бариста меняет статус кнопками, а клиенту приходит «принят», «готовится», «готов»." loading="lazy">
+    </div>
+    <div class="side">
+      <div class="chips" role="group" aria-label="Экран"><button aria-pressed="true">Меню</button><button aria-pressed="false">Напиток</button><button aria-pressed="false">Корзина</button><button aria-pressed="false">Бариста</button></div>
+      <p>Мини-приложение для заказа навынос: клиент собирает заказ заранее и забирает без очереди, бариста ведёт заказы в чате.</p>
+      <div class="price">Заказ без очереди</div>
+      <div class="arrows"><button aria-label="Назад" data-dir="-1">←</button><button aria-label="Вперёд" data-dir="1">→</button></div>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+  <p class="note">Демо-версии: имена, телефоны и адреса на экранах выдуманные.</p>
 
   <section class="ticker" aria-hidden="true"><div class="track">
     <span>Что делаю</span><i class="chip"></i><span>Боты</span><i class="chip"></i><span>Мини-приложения</span><i class="chip"></i><span>Отчёты</span><i class="chip"></i>

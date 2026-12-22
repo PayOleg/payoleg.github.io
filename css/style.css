@@ -93,7 +93,8 @@ section { margin-top: 26px; }
 .dots { position: absolute; right: 22px; top: 50%; translate: 0 -50%; display: grid; gap: 8px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: #3b382f; transition: background .3s, scale .3s; }
 .dots i.on { background: var(--gold); scale: 1.4; }
-@media (max-width: 899px) { .dots { display: none; } .stage { height: 420px; } }
+.show.tall .stage { height: 600px; }  /* экраны демо-ботов — высокие, как телефон */
+@media (max-width: 899px) { .dots { display: none; } .stage { height: 420px; } .show.tall .stage { height: 540px; } }
 
 /* Бегущий заголовок */
 .ticker { border-radius: 34px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; padding: 26px 0; }
