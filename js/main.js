@@ -30,8 +30,19 @@ document.querySelectorAll('.show').forEach((box) => {
     if (text && shots[i].dataset.text) text.textContent = shots[i].dataset.text;
     cur = i;
   }
-  const restart = () => { clearInterval(timer); if (!calm && visible) timer = setInterval(() => show(cur + 1), 3600); };
-  chips.forEach((c, j) => c.addEventListener('click', () => { show(j); restart(); }));
-  box.querySelectorAll('.arrows button').forEach((b) => b.addEventListener('click', () => { show(cur + Number(b.dataset.dir)); restart(); }));
+  // Сам листает раз в 7 секунд, чтобы успеть прочитать. После нажатия кнопки или стрелки ждёт 20 секунд,
+  // а пока мышь над витриной (на компьютере) — не листает совсем.
+  let hover = false, pause;
+  const restart = (wait = 7000) => {
+    clearInterval(timer); clearTimeout(pause);
+    if (calm || !visible || hover) return;
+    pause = setTimeout(() => { show(cur + 1); timer = setInterval(() => show(cur + 1), 7000); }, wait);
+  };
+  chips.forEach((c, j) => c.addEventListener('click', () => { show(j); restart(20000); }));
+  box.querySelectorAll('.arrows button').forEach((b) => b.addEventListener('click', () => { show(cur + Number(b.dataset.dir)); restart(20000); }));
+  if (matchMedia('(hover: hover)').matches) {
+    box.addEventListener('mouseenter', () => { hover = true; restart(); });
+    box.addEventListener('mouseleave', () => { hover = false; restart(); });
+  }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; restart(); }, { threshold: .4 }).observe(box);
 });
