@@ -46,7 +46,9 @@ h1 { font-size: clamp(88px, 14.6vw, 214px); line-height: .8; }
 .packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 22px; }
 .packs li { container-type: inline-size; }
 .packs li:nth-child(2n) { translate: 0 34px; }
-.pk { position: relative; display: block; color: var(--t); filter: drop-shadow(0 14px 16px rgba(80, 10, 60, .26)); transition: transform .35s var(--ease); }
+.pk { position: relative; display: block; color: var(--t); transition: transform .35s var(--ease); }
+/* тень отдельным слоем: filter на пакетике тормозит в Safari */
+.pk::before { content: ""; position: absolute; inset: 14px 6px 10px; box-shadow: 0 12px 26px 4px rgba(80, 10, 60, .3); }
 .pk:hover { transform: translateY(-10px) rotate(-1.5deg); }
 .pk .body { display: block; position: relative; overflow: hidden; height: max(352px, 188cqw); padding: max(42px, 15.5cqw) max(12px, 6.4cqw) 0; background: var(--c); clip-path: var(--zig); }
 .pk .body::before { content: ""; position: absolute; inset: 0 0 auto; height: 26px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 3px, transparent 3px 9px); }
@@ -64,7 +66,8 @@ h1 { font-size: clamp(88px, 14.6vw, 214px); line-height: .8; }
 .rip .dark { position: absolute; inset: 0; background: rgba(44, 13, 58, .72); }
 .rip .fly { position: absolute; container-type: inline-size; transform-origin: 0 0; filter: drop-shadow(0 26px 30px rgba(20, 0, 30, .45)); }
 .rip .tilt { position: absolute; inset: 0; transform-origin: 50% 100%; }
-.rip .pk { position: absolute; inset: 0; filter: none; transform: none; transition: none; }
+.rip .pk::before { display: none; }
+.rip .pk { position: absolute; inset: 0; transform: none; transition: none; }
 .rip .back, .rip .fibre { position: absolute; inset: 0; }
 .rip .back { background: color-mix(in srgb, var(--c) 55%, #000); }
 .rip .fibre { background: #fff; }

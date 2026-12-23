@@ -1,6 +1,21 @@
 // Сайт «БОТаника»: меню на телефоне и пакетики с работами.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Картинка не загрузилась или зависла на слабой связи: просим её ещё раз, до 4 попыток.
+function keep(img) {
+  if (img.dataset.kept) return;
+  img.dataset.kept = '1';
+  const src = img.getAttribute('src');
+  let n = 0, timer;
+  const bad = () => !img.complete || !img.naturalWidth;
+  const again = () => { clearTimeout(timer); if (!bad() || n >= 4) return; n++; img.loading = 'eager'; img.src = `${src}?r=${n}`; wait(); };
+  const wait = () => { timer = setTimeout(again, 6000 * (n + 1)); };
+  img.addEventListener('error', () => { clearTimeout(timer); timer = setTimeout(again, 700 * (n + 1)); });
+  addEventListener('online', () => { if (bad()) { n = 0; again(); } });
+  if (img.complete && !img.naturalWidth) again(); else if (bad()) wait();
+}
+document.querySelectorAll('.pk img').forEach(keep);
+
 // Меню: закрывается после выбора, по нажатию мимо и по Esc.
 (() => {
   const btn = document.querySelector('.burger'), menu = document.getElementById('menu');
@@ -80,7 +95,7 @@ function rip(pack, done) {
   const sync = () => {
     const id = location.hash.slice(1);
     pops.forEach((d) => {
-      if (d.id === id && !d.open) { d.showModal(); d.scrollTop = 0; }
+      if (d.id === id && !d.open) { d.showModal(); d.scrollTop = 0; d.querySelectorAll('.shots img').forEach((i) => { i.loading = 'eager'; keep(i); }); }
       if (d.id !== id && d.open) d.close();
     });
   };
