@@ -16,13 +16,24 @@ function keep(img) {
 }
 document.querySelectorAll('.pk img').forEach(keep);
 
-// Меню: закрывается после выбора, по нажатию мимо и по Esc.
+// Полоска разделов: подсвечивает тот, который сейчас на экране.
 (() => {
-  const btn = document.querySelector('.burger'), menu = document.getElementById('menu');
-  const set = (open) => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
-  btn.addEventListener('click', () => set(!menu.classList.contains('open')));
-  document.addEventListener('click', (e) => { if (!btn.contains(e.target) && (!menu.contains(e.target) || e.target.closest('a'))) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
+  const links = [...document.querySelectorAll('.links a')], parts = links.map((a) => document.querySelector(a.hash));
+  const bar = links[0].parentElement;
+  let cur = -1, wait = false;
+  const mark = () => {
+    wait = false;
+    const line = innerHeight * .4, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const i = end ? parts.length - 1 : parts.findLastIndex((p) => p.getBoundingClientRect().top <= line);
+    if (i === cur) return;
+    links[cur]?.removeAttribute('aria-current');
+    cur = i;
+    if (!links[i]) return;
+    links[i].setAttribute('aria-current', 'true');
+    bar.scrollTo({ left: links[i].offsetLeft - bar.clientWidth / 2 + links[i].offsetWidth / 2 });
+  };
+  addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark); mark();
 })();
 
 // Разрыв пакетика. Он вылетает на середину экрана, верх отрывается слева направо и закручивается,

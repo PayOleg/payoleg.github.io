@@ -4,10 +4,11 @@
   --red: #d92a20; --yel: #ffc71f; --grn: #0b7f50; --blu: #2d49dc;  /* цвета пакетиков */
   --xc: "Sofia Sans Extra Condensed", "Arial Narrow", Arial, sans-serif;
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --zig-low: polygon(0 0, 100% 0, 100.00% calc(100% - 6px), 97.92% calc(100% - 0px), 95.83% calc(100% - 6px), 93.75% calc(100% - 0px), 91.67% calc(100% - 6px), 89.58% calc(100% - 0px), 87.50% calc(100% - 6px), 85.42% calc(100% - 0px), 83.33% calc(100% - 6px), 81.25% calc(100% - 0px), 79.17% calc(100% - 6px), 77.08% calc(100% - 0px), 75.00% calc(100% - 6px), 72.92% calc(100% - 0px), 70.83% calc(100% - 6px), 68.75% calc(100% - 0px), 66.67% calc(100% - 6px), 64.58% calc(100% - 0px), 62.50% calc(100% - 6px), 60.42% calc(100% - 0px), 58.33% calc(100% - 6px), 56.25% calc(100% - 0px), 54.17% calc(100% - 6px), 52.08% calc(100% - 0px), 50.00% calc(100% - 6px), 47.92% calc(100% - 0px), 45.83% calc(100% - 6px), 43.75% calc(100% - 0px), 41.67% calc(100% - 6px), 39.58% calc(100% - 0px), 37.50% calc(100% - 6px), 35.42% calc(100% - 0px), 33.33% calc(100% - 6px), 31.25% calc(100% - 0px), 29.17% calc(100% - 6px), 27.08% calc(100% - 0px), 25.00% calc(100% - 6px), 22.92% calc(100% - 0px), 20.83% calc(100% - 6px), 18.75% calc(100% - 0px), 16.67% calc(100% - 6px), 14.58% calc(100% - 0px), 12.50% calc(100% - 6px), 10.42% calc(100% - 0px), 8.33% calc(100% - 6px), 6.25% calc(100% - 0px), 4.17% calc(100% - 6px), 2.08% calc(100% - 0px), 0.00% calc(100% - 6px));
   --zig: polygon(0.00% 8px, 4.17% 0px, 8.33% 8px, 12.50% 0px, 16.67% 8px, 20.83% 0px, 25.00% 8px, 29.17% 0px, 33.33% 8px, 37.50% 0px, 41.67% 8px, 45.83% 0px, 50.00% 8px, 54.17% 0px, 58.33% 8px, 62.50% 0px, 66.67% 8px, 70.83% 0px, 75.00% 8px, 79.17% 0px, 83.33% 8px, 87.50% 0px, 91.67% 8px, 95.83% 0px, 100.00% 8px, 100.00% calc(100% - 8px), 95.83% calc(100% - 0px), 91.67% calc(100% - 8px), 87.50% calc(100% - 0px), 83.33% calc(100% - 8px), 79.17% calc(100% - 0px), 75.00% calc(100% - 8px), 70.83% calc(100% - 0px), 66.67% calc(100% - 8px), 62.50% calc(100% - 0px), 58.33% calc(100% - 8px), 54.17% calc(100% - 0px), 50.00% calc(100% - 8px), 45.83% calc(100% - 0px), 41.67% calc(100% - 8px), 37.50% calc(100% - 0px), 33.33% calc(100% - 8px), 29.17% calc(100% - 0px), 25.00% calc(100% - 8px), 20.83% calc(100% - 0px), 16.67% calc(100% - 8px), 12.50% calc(100% - 0px), 8.33% calc(100% - 8px), 4.17% calc(100% - 0px), 0.00% calc(100% - 8px));
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 74px; -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--ink); font: 400 18px/1.5 "Sofia Sans", system-ui, sans-serif; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; padding: 0; }
@@ -24,17 +25,16 @@ h2 { font-size: clamp(58px, 8.4vw, 124px); line-height: .86; }
 .skip:focus { top: 12px; }
 
 /* Шапка */
-.nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 28px; padding: 20px 0; }
+/* Шапка прилипает к верху. На телефоне строка с логотипом уезжает, остаётся полоска разделов */
+.nav { position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.nav .in { display: flex; align-items: center; gap: 28px; padding: 14px 0; }
 .logo { display: flex; align-items: center; gap: 9px; margin-right: auto; font: 900 36px/1 var(--xc); }
 .logo svg { width: 38px; }
 .links { display: flex; gap: 28px; font-weight: 600; }
 .links a { padding: 10px 0; text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color .2s; }
-.links a:hover { text-decoration-color: currentColor; }
-.nav > .b { height: 46px; padding: 0 20px; }
-.burger { display: none; width: 46px; height: 46px; border: 2px solid var(--ink); border-radius: 8px; background: none; cursor: pointer; place-items: center; align-content: center; gap: 6px; }
-.burger i { width: 18px; height: 2.5px; background: var(--ink); transition: transform .25s var(--ease); }
-.burger[aria-expanded="true"] i:first-child { transform: translateY(4.2px) rotate(45deg); }
-.burger[aria-expanded="true"] i:last-child { transform: translateY(-4.2px) rotate(-45deg); }
+.links a:hover, .links a[aria-current] { text-decoration-color: currentColor; }
+.links .slim { display: none; }
+.nav .b { height: 46px; padding: 0 20px; }
 
 /* Первый экран */
 .hero { padding: 20px 0 48px; }
@@ -153,12 +153,15 @@ html:not(.js) .pop .close, html:not(.js) .chips { display: none; }
 
 /* Планшет */
 @media (max-width: 920px) {
-  .js .burger { display: grid; }
-  .nav { gap: 10px; }
-  .js .links { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 12px 22px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 20px; }
-  .js .links.open { display: flex; }
-  .js .links a { padding: 13px 0; }
-  html:not(.js) .links { display: none; }
+  html { scroll-padding-top: 52px; }
+  .nav { top: -78px; background: none; }
+  .nav .in { flex-wrap: wrap; gap: 0 10px; padding: 0; }
+  .logo, .nav .b { margin-block: 16px; }
+  .links { order: 3; display: flex; gap: 0; justify-content: space-between; width: calc(100% + 40px); margin-inline: -20px; height: 56px; padding: 6px 12px 12px; background: var(--ink); color: #fff; overflow-x: auto; scrollbar-width: none; clip-path: var(--zig-low); }
+  .links::-webkit-scrollbar { display: none; }
+  .links a { flex: none; display: flex; align-items: center; padding: 0 10px; border-radius: 6px; font-size: 16px; text-decoration: none; }
+  .links a[aria-current] { background: var(--yel); color: var(--ink); }
+  .links :focus-visible { outline-color: #fff; outline-offset: -3px; }
   .packs { gap: 20px 14px; }
   .prices li { grid-template-columns: 1fr auto; }
   .prices p { grid-area: 2 / 1; } .prices li span { grid-area: 2 / 2; align-self: start; }
@@ -166,7 +169,8 @@ html:not(.js) .pop .close, html:not(.js) .chips { display: none; }
 }
 /* Телефон */
 @media (max-width: 640px) {
-  .hero { padding: 6px 0 30px; }
+  .hero { padding: 22px 0 30px; }
+  .links .wide { display: none; } .links .slim { display: inline; }
   h1 { font-size: clamp(84px, 25.8vw, 150px); }
   .lead { display: block; margin-top: 22px; }
   .lead p { font-size: 18px; margin-bottom: 18px; }
@@ -204,5 +208,5 @@ html:not(.js) .pop .close, html:not(.js) .chips { display: none; }
   .chips button { padding: 0 13px; }
   .pop .b { width: 100%; margin-top: 12px; }
 }
-@media (max-width: 360px) { .nav > .b { padding: 0 14px; } .logo { font-size: 31px; } .logo svg { width: 32px; } }
+@media (max-width: 360px) { .nav .b { padding: 0 14px; } .logo { font-size: 31px; } .logo svg { width: 32px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
