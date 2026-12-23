@@ -16,6 +16,15 @@ function keep(img) {
 }
 document.querySelectorAll('.pk img').forEach(keep);
 
+// Заголовок: «бот» и «сайт» сменяют друг друга, пока первый экран видно.
+(() => {
+  const words = [...document.querySelectorAll('.swap i')];
+  if (calm) return;
+  let now = 0, timer;
+  const next = () => { words[now].classList.remove('on'); now = 1 - now; setTimeout(() => words[now].classList.add('on'), 260); };
+  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(next, 3600); }).observe(words[0].parentElement);
+})();
+
 // Полоска разделов: подсвечивает тот, который сейчас на экране.
 (() => {
   const links = [...document.querySelectorAll('.links a')], parts = links.map((a) => document.querySelector(a.hash));
@@ -54,7 +63,14 @@ function rip(pack, done) {
   const edge = (dy, rough = 0) => jag.map((y, i) => `${(i * w / sub).toFixed(1)}px ${(y + dy + Math.random() * rough).toFixed(1)}px`).join();
   const foot = Array.from({ length: 25 }, (_, i) => `${(100 - i / 24 * 100).toFixed(2)}% calc(100% - ${i % 2 ? 0 : 8}px)`).join();
   mk('back', tilt).style.clipPath = `polygon(${edge(-7)}, ${foot})`;
-  const phone = pack.querySelector('img').cloneNode(); phone.className = 'out'; phone.removeAttribute('style'); tilt.append(phone);
+  // Из пакетика выезжает целый экран. Не успел загрузиться — выезжает карточка с пакетика.
+  const phone = mk('slot', tilt), full = new Image();
+  phone.style.cssText = 'position:absolute;inset:0';
+  const small = pack.querySelector('.card').cloneNode(true); small.style.top = 0; phone.append(small);
+  let shown = false;
+  full.className = 'out'; full.alt = '';
+  full.onload = () => { if (!shown) small.replaceWith(full); };
+  full.src = document.querySelector(pack.hash + ' .shots img').getAttribute('src');
   mk('fibre', tilt).style.clipPath = `polygon(${edge(-4, 3)}, ${foot})`;
   const front = pack.cloneNode(true); front.removeAttribute('href'); front.className = 'pk'; tilt.append(front);
   front.querySelector('.body').style.cssText = `height:${H}px;clip-path:polygon(${edge(0)}, ${foot})`;
@@ -90,7 +106,8 @@ function rip(pack, done) {
     tilt.style.transform = `rotate(${-2.5 * a * (1 - p) + 2.5 * p * (1 - f) + (p > 0 && p < 1 ? Math.sin(t / 22) * .5 : 0)}deg)`;
     segs.forEach((s, k) => { const q = clamp((p * (N + 5) - k) / 5); s.style.transform = `rotate(${(q * (k === N - 1 ? 24 : 12.5)).toFixed(2)}deg)`; });
     strip.style.transform = `translate(${f * 130}px, ${-150 * f + 420 * f * f}px)`; strip.style.opacity = 1 - clamp(f * 2.2 - 1.2);
-    phone.style.top = `${line + 12 - up * H * .36}px`;
+    if (up > 0) shown = true;
+    phone.style.transform = `translateY(${line + 12 - up * H * .36}px)`;
     seeds.forEach((s) => { const c = (t - s.at) / 1000; if (c < 0) return; s.el.style.opacity = 1; s.el.style.transform = `translate(${s.x + s.vx * c}px, ${Y + line - s.vy * c + 950 * c * c}px) rotate(${s.r * c}deg)`; });
     if (t >= END) { open(); layer.style.opacity = 1 - clamp((t - END) / 220); }
     if (t >= END + 220) finish(); else requestAnimationFrame(frame);
