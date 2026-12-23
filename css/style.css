@@ -128,8 +128,7 @@ section { margin-top: 26px; }
 .tile p { color: var(--muted); margin-top: 6px; }
 .tile:hover p { color: var(--ink); }
 
-/* Пять карточек: три сверху, две снизу; на планшете последняя во всю ширину */
-@media (min-width: 900px) { #services { grid-template-columns: repeat(6, 1fr); } #services .tile { grid-column: span 2; } #services .tile:nth-child(n+4) { grid-column: span 3; } }
+/* Три карточки: на планшете третья во всю ширину */
 @media (min-width: 600px) and (max-width: 899px) { #services { grid-template-columns: 1fr 1fr; } #services .tile:last-child { grid-column: 1 / -1; } }
 
 /* Связь */
