@@ -21,11 +21,16 @@ document.querySelectorAll('[data-letters]').forEach((row) => {
   new Image().src = pic.dataset.alt;
   const words = [word.textContent, word.dataset.alt], pics = [pic.getAttribute('src'), pic.dataset.alt];
   const labels = badges.map((b) => [b.textContent, b.dataset.alt]);
+  // Подпись: без анимации в ней общий текст, а здесь — две сменные надписи.
+  const sub = hero.querySelector('.sub');
+  const lines = [sub.dataset.bots, sub.dataset.sites].map((t) => { const s = document.createElement('span'); s.textContent = t; return s; });
+  sub.replaceChildren(...lines); lines[0].className = 'on';
   let now = 0, timer;
   function swap() {
     now = 1 - now;
     [...word.children].forEach((l, i) => l.animate({ opacity: [1, 0], transform: ['none', 'translateY(-40%) scale(.8)'] }, { duration: 220, delay: i * 30, fill: 'forwards' }));
     setTimeout(() => { let i = 0; letters(word, words[now], () => 0.05 * i++); }, 380);
+    lines.forEach((l, i) => { l.className = i === now ? 'on' : 'gone'; });
     [...badges, disc].forEach((el, i) => {
       setTimeout(() => el.classList.add('swap'), i * 90);
       setTimeout(() => { if (el === disc) pic.src = pics[now]; else el.textContent = labels[i][now]; el.classList.remove('swap'); }, i * 90 + 280);

@@ -62,7 +62,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .disc { position: absolute; z-index: 1; right: 5%; bottom: 7%; width: clamp(110px, 14vw, 200px); aspect-ratio: 1; rotate: 10deg; border-radius: 50%; overflow: hidden; background: var(--gold-grad); box-shadow: 0 0 0 8px rgba(212,175,55,.12); opacity: 0; animation: stick .8s 1.1s var(--spring) forwards; }
 .disc img { width: 78%; margin: 12% auto 0; border-radius: 14px 14px 0 0; animation: peek 6s 2s ease-in-out infinite; }
 @keyframes peek { 50% { transform: translateY(-10%); } }
-.hero p.sub { position: relative; z-index: 2; display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--panel2); box-shadow: 0 0 0 6px var(--panel2); color: var(--soft); font-weight: 700; font-size: 18px; opacity: 0; animation: fadeUp .7s 1.2s var(--ease) forwards; }
+.hero p.sub { position: relative; z-index: 2; display: inline-grid; padding: 14px 24px; border-radius: 34px; background: rgba(13,13,15,.62); color: var(--white); font-weight: 700; font-size: 18px; opacity: 0; animation: fadeUp .7s 1.2s var(--ease) forwards; }
+/* Подпись полупрозрачная, чтобы сквозь неё было видно линию. Обе надписи лежат друг на друге: высота не прыгает */
+.sub span { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .45s var(--ease), visibility 0s .3s; }
+.sub span.on { visibility: visible; opacity: 1; transform: none; transition-delay: .25s, .25s, 0s; }
+.sub span.gone { transform: translateY(-14px); }
 .cta { position: relative; z-index: 2; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; opacity: 0; animation: fadeUp .7s 1.35s var(--ease) forwards; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 220px; height: 54px; padding: 0 28px; border-radius: 14px; border: 0; font: 700 17px/1 "Manrope", sans-serif; text-decoration: none; cursor: pointer; transition: transform .25s var(--spring), box-shadow .25s; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(212,175,55,.25); }
@@ -158,6 +162,7 @@ section { margin-top: 26px; }
 @media (max-width: 760px) {
   .nav a:not(.tg):not(.go):not(.logo) { display: none; }
   .disc, .b2 { display: none; }
+  .hero p.sub { font-size: 16px; padding: 14px 10px; border-radius: 26px; }
   .b1 { left: 6%; top: 6%; }
   .b3 { right: 6%; top: auto; bottom: 5%; }
 }
