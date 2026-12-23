@@ -1,79 +1,109 @@
-// Анимации сайта: буквы заголовка, появление блоков при прокрутке, витрина экранов бота.
+// Сайт «БОТаника»: меню на телефоне и пакетики с работами.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Слово заголовка — по буквам, с пружинкой.
-let k = 0;
-function letters(row, text, delay) {
-  row.textContent = '';
-  for (const c of text) { const s = document.createElement('span'); s.className = 'l'; s.textContent = c; s.style.animationDelay = `${delay()}s`; row.append(s); }
-}
-document.querySelectorAll('[data-letters]').forEach((row) => {
-  row.setAttribute('aria-hidden', 'true');
-  letters(row, row.textContent, () => 0.25 + 0.06 * k++);
-});
-
-// Первый экран: «ботов» и «сайты» меняются раз в 5 секунд, вместе с ними плашки и картинка в круге.
-// Второй вариант надписи или картинки — в data-alt. Меняется, только пока первый экран видно.
+// Меню: закрывается после выбора, по нажатию мимо и по Esc.
 (() => {
-  const hero = document.querySelector('.hero'), word = hero.querySelector('.row[data-alt]');
-  const badges = [...hero.querySelectorAll('.badge[data-alt]')], disc = hero.querySelector('.disc'), pic = disc.querySelector('img');
-  if (calm) return;
-  new Image().src = pic.dataset.alt;
-  const words = [word.textContent, word.dataset.alt], pics = [pic.getAttribute('src'), pic.dataset.alt];
-  const labels = badges.map((b) => [b.textContent, b.dataset.alt]);
-  // Подпись: без анимации в ней общий текст, а здесь — две сменные надписи.
-  const sub = hero.querySelector('.sub');
-  const lines = [sub.dataset.bots, sub.dataset.sites].map((t) => { const s = document.createElement('span'); s.textContent = t; return s; });
-  sub.replaceChildren(...lines); lines[0].className = 'on';
-  let now = 0, timer;
-  function swap() {
-    now = 1 - now;
-    [...word.children].forEach((l, i) => l.animate({ opacity: [1, 0], transform: ['none', 'translateY(-40%) scale(.8)'] }, { duration: 220, delay: i * 30, fill: 'forwards' }));
-    setTimeout(() => { let i = 0; letters(word, words[now], () => 0.05 * i++); }, 380);
-    lines.forEach((l, i) => { l.className = i === now ? 'on' : 'gone'; });
-    [...badges, disc].forEach((el, i) => {
-      setTimeout(() => el.classList.add('swap'), i * 90);
-      setTimeout(() => { if (el === disc) pic.src = pics[now]; else el.textContent = labels[i][now]; el.classList.remove('swap'); }, i * 90 + 280);
-    });
-  }
-  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(swap, 5000); }, { threshold: .3 }).observe(hero);
+  const btn = document.querySelector('.burger'), menu = document.getElementById('menu');
+  const set = (open) => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => set(!menu.classList.contains('open')));
+  document.addEventListener('click', (e) => { if (!btn.contains(e.target) && (!menu.contains(e.target) || e.target.closest('a'))) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
 })();
 
-// Появление при прокрутке.
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+// Разрыв пакетика. Он вылетает на середину экрана, верх отрывается слева направо и закручивается,
+// сыплются семена, из пакетика выезжает экран, и открывается работа. Нажатие по экрану пропускает анимацию.
+function rip(pack, done) {
+  if (document.querySelector('.rip')) return;
+  const mk = (cls, parent, tag = 'div') => { const el = document.createElement(tag); el.className = cls; parent.append(el); return el; };
+  const clamp = (v) => Math.min(1, Math.max(0, v)), out = (v) => 1 - (1 - v) ** 3, io = (v) => v < .5 ? 2 * v * v : 1 - (2 - 2 * v) ** 2 / 2;
+  const from = pack.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+  const W = Math.min(300, vw * .68, vh * .6 / 1.88), H = Math.max(352, W * 1.88), X = (vw - W) / 2, Y = Math.max(vh * .26, (vh - H) * .72);
+  const layer = mk('rip', document.body), dark = mk('dark', layer), fly = mk('fly', layer), tilt = mk('tilt', fly);
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText = pack.style.cssText;
+  fly.style.cssText = `left:${X}px;top:${Y}px;width:${W}px;height:${H}px`;
 
-// Витрины работ: у каждой свои экраны, кнопки-«таблетки», стрелки и автопрокрутка.
-// Подпись к экрану — в его data-text. Листается только витрина, которую сейчас видно.
-document.querySelectorAll('.show').forEach((box) => {
-  const shots = [...box.querySelectorAll('.stage .shot')];
-  const chips = [...box.querySelectorAll('.chips button')];
-  const dots = [...box.querySelectorAll('.dots i')];
-  const text = box.querySelector('.slide-text');
-  let cur = 0, timer, visible = false;
-  function show(i) {
-    i = (i + shots.length) % shots.length; if (i === cur) return;
-    const old = shots[cur]; old.classList.remove('on'); old.classList.add('out');
-    setTimeout(() => old.classList.remove('out'), 700);
-    shots[i].classList.add('on');
-    chips.forEach((c, j) => c.setAttribute('aria-pressed', String(j === i)));
-    dots.forEach((d, j) => d.classList.toggle('on', j === i));
-    if (text && shots[i].dataset.text) text.textContent = shots[i].dataset.text;
-    cur = i;
+  // Неровная линия разрыва: общая для пакетика и оторванной полоски.
+  const N = 14, sub = 4, line = 31, w = W / N, jag = Array.from({ length: N * sub + 1 }, (_, i) => line + Math.sin(i * 1.7) * 1.6 + (Math.random() - .5) * 5);
+  const edge = (dy, rough = 0) => jag.map((y, i) => `${(i * w / sub).toFixed(1)}px ${(y + dy + Math.random() * rough).toFixed(1)}px`).join();
+  const foot = Array.from({ length: 25 }, (_, i) => `${(100 - i / 24 * 100).toFixed(2)}% calc(100% - ${i % 2 ? 0 : 8}px)`).join();
+  mk('back', tilt).style.clipPath = `polygon(${edge(-7)}, ${foot})`;
+  const phone = pack.querySelector('img').cloneNode(); phone.className = 'out'; phone.removeAttribute('style'); tilt.append(phone);
+  mk('fibre', tilt).style.clipPath = `polygon(${edge(-4, 3)}, ${foot})`;
+  const front = pack.cloneNode(true); front.removeAttribute('href'); front.className = 'pk'; tilt.append(front);
+  front.querySelector('.body').style.cssText = `height:${H}px;clip-path:polygon(${edge(0)}, ${foot})`;
+
+  // Полоска: цепочка кусочков, каждый держится за соседа справа, поэтому она закручивается как бумага.
+  const strip = mk('strip', tilt), segs = [];
+  for (let k = N - 1, parent = strip; k >= 0; k--) {
+    const s = mk('seg', parent), white = mk('', s, 'u'), paper = mk('', s, 'i');
+    s.style.cssText = `width:${w + .7}px;height:${line + 12}px;left:${k === N - 1 ? k * w : -w}px;transform-origin:${w}px ${line}px`;
+    const top = [0, 1, 2].map((i) => `${i * w / 2}px ${(k * 2 + i) * 24 / (N * 2) % 2 < 1 ? 8 : 0}px`).join();
+    const low = (dy) => Array.from({ length: sub + 1 }, (_, i) => sub - i).map((i) => `${(i * w / sub + (i === sub ? .7 : 0)).toFixed(1)}px ${(jag[k * sub + i] + dy).toFixed(1)}px`).join();
+    paper.style.clipPath = `polygon(${top}, ${low(0)})`; paper.style.backgroundPosition = `${-(k * w) % 9}px 0, 0 0`;
+    white.style.clipPath = `polygon(${top}, ${low(3)})`;
+    segs[k] = s; parent = s;
   }
-  // Сам листает раз в 7 секунд, чтобы успеть прочитать. После нажатия кнопки или стрелки ждёт 20 секунд,
-  // а пока мышь над витриной (на компьютере) — не листает совсем.
-  let hover = false, pause;
-  const restart = (wait = 7000) => {
-    clearInterval(timer); clearTimeout(pause);
-    if (calm || !visible || hover) return;
-    pause = setTimeout(() => { show(cur + 1); timer = setInterval(() => show(cur + 1), 7000); }, wait);
+  const colors = ['#ffc71f', '#fff', '#2c0d3a', '#ff8a3c'];
+  const seeds = Array.from({ length: 22 }, (_, i) => {
+    const el = mk('seed', layer); el.style.background = colors[i % 4]; el.style.opacity = 0;
+    const u = i / 21; return { el, x: X + W * (.08 + .84 * u), at: 640 + u * 480, vx: (Math.random() - .5) * 420, vy: 420 + Math.random() * 420, r: Math.random() * 900 - 450 };
+  });
+
+  const s0 = from.width / W, END = 1560;
+  let t0, opened = false, over = false;
+  const open = () => { if (!opened) { opened = true; done(); } };
+  const finish = () => { if (over) return; over = true; open(); layer.remove(); pack.classList.remove('gone'); };
+  function frame(now) {
+    if (over) return;
+    t0 ??= now; const t = now - t0;
+    const a = io(clamp(t / 420)), p = io(clamp((t - 500) / 640)), z = 1 - a, f = clamp((t - 1120) / 480), up = out(clamp((t - 980) / 480));
+    dark.style.opacity = a;
+    fly.style.transform = `translate(${(from.left - X) * z}px, ${(from.top - Y) * z}px) scale(${1 + (s0 - 1) * z})`;
+    // пакетик чуть упирается, пока его рвут
+    tilt.style.transform = `rotate(${-2.5 * a * (1 - p) + 2.5 * p * (1 - f) + (p > 0 && p < 1 ? Math.sin(t / 22) * .5 : 0)}deg)`;
+    segs.forEach((s, k) => { const q = clamp((p * (N + 5) - k) / 5); s.style.transform = `rotate(${(q * (k === N - 1 ? 24 : 12.5)).toFixed(2)}deg)`; });
+    strip.style.transform = `translate(${f * 130}px, ${-150 * f + 420 * f * f}px)`; strip.style.opacity = 1 - clamp(f * 2.2 - 1.2);
+    phone.style.top = `${line + 12 - up * H * .36}px`;
+    seeds.forEach((s) => { const c = (t - s.at) / 1000; if (c < 0) return; s.el.style.opacity = 1; s.el.style.transform = `translate(${s.x + s.vx * c}px, ${Y + line - s.vy * c + 950 * c * c}px) rotate(${s.r * c}deg)`; });
+    if (t >= END) { open(); layer.style.opacity = 1 - clamp((t - END) / 220); }
+    if (t >= END + 220) finish(); else requestAnimationFrame(frame);
+  }
+  pack.classList.add('gone');
+  layer.addEventListener('click', finish);
+  requestAnimationFrame(frame);
+}
+
+// Работы. Адрес вида /#nail открывает нужный пакетик, кнопка «назад» в телефоне закрывает его.
+(() => {
+  const pops = [...document.querySelectorAll('.pop')];
+  const sync = () => {
+    const id = location.hash.slice(1);
+    pops.forEach((d) => {
+      if (d.id === id && !d.open) { d.showModal(); d.scrollTop = 0; }
+      if (d.id !== id && d.open) d.close();
+    });
   };
-  chips.forEach((c, j) => c.addEventListener('click', () => { show(j); restart(20000); }));
-  box.querySelectorAll('.arrows button').forEach((b) => b.addEventListener('click', () => { show(cur + Number(b.dataset.dir)); restart(20000); }));
-  if (matchMedia('(hover: hover)').matches) {
-    box.addEventListener('mouseenter', () => { hover = true; restart(); });
-    box.addEventListener('mouseleave', () => { hover = false; restart(); });
-  }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; restart(); }, { threshold: .4 }).observe(box);
-});
+  document.querySelectorAll('.pk[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || calm) return;
+    e.preventDefault();
+    rip(a, () => { location.hash = a.hash; });
+  }));
+  pops.forEach((d) => {
+    d.querySelector('.close').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); });
+
+    // Экраны листаются пальцем или кнопками, подпись меняется вместе с экраном.
+    const strip = d.querySelector('.shots'), shots = [...strip.children], chips = [...d.querySelectorAll('.chips button')], cap = d.querySelector('.cap');
+    let cur = 0;
+    const mark = (i) => {
+      if (i === cur || !shots[i]) return;
+      cur = i; cap.textContent = shots[i].dataset.text;
+      chips.forEach((c, j) => c.setAttribute('aria-pressed', String(j === i)));
+    };
+    strip.addEventListener('scroll', () => mark(Math.round(strip.scrollLeft / strip.clientWidth)), { passive: true });
+    chips.forEach((c, j) => c.addEventListener('click', () => strip.scrollTo({ left: j * strip.clientWidth, behavior: calm ? 'auto' : 'smooth' })));
+  });
+  addEventListener('hashchange', sync); sync();
+})();
