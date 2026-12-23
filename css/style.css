@@ -43,7 +43,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 .eyebrow::before { content: ""; width: 10px; height: 14px; border-radius: 3px; background: var(--gold); }
 .word { position: relative; font-family: var(--display); font-weight: 800; line-height: .9; letter-spacing: -.02em; text-transform: uppercase; font-size: clamp(54px, 13.5vw, 196px); margin: 18px 0 8px; }
 .word .row { display: block; }
-.word .row + .row { color: var(--gold); text-shadow: 0 0 40px rgba(212,175,55,.25); }
+.word .row + .row { margin-top: .1em; color: var(--gold); text-shadow: 0 0 40px rgba(212,175,55,.25); }
 .word .l { display: inline-block; opacity: 0; transform: translateY(60%) scale(.8); animation: pop .7s var(--spring) forwards; }
 @keyframes pop { to { opacity: 1; transform: none; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -52,6 +52,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .badge { position: absolute; z-index: 2; padding: 9px 18px; border-radius: 999px; background: var(--gold-grad); color: var(--ink); font-weight: 700; font-size: clamp(12px, 1.3vw, 16px); white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(255,240,190,.35) inset; opacity: 0; animation: stick .6s var(--spring) forwards, bob 4s ease-in-out infinite; transition: scale .25s var(--spring); }
 .badge:hover { scale: 1.12; }
+.disc { transition: scale .25s var(--ease); }
+.badge.swap, .disc.swap { scale: 0; }  /* на миг прячем, пока меняется надпись или картинка */
 .b1 { left: 9%; top: 58%; rotate: -12deg; animation-delay: 1.4s, 2s; }
 .b2 { left: 17%; top: 27%; rotate: -8deg; animation-delay: 1.6s, 2.4s; }
 .b3 { right: 7%; top: 30%; rotate: 14deg; animation-delay: 1.8s, 2.8s; }
