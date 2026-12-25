@@ -75,6 +75,16 @@ h1 { font-size: clamp(88px, 14.6vw, 214px); line-height: .8; }
 .pk .pr { font: 900 clamp(17px, 12cqw, 32px)/1 var(--xc); white-space: nowrap; }
 .pk .op { padding: max(6px, 2.6cqw) max(7px, 4cqw); border-radius: 6px; background: var(--t); color: var(--c); font-weight: 700; font-size: clamp(13px, 5.4cqw, 17px); line-height: 1.1; }
 .own .op { flex: 1; text-align: center; }
+/* «Ваша задача»: широкий пакетик во всю строку под работами */
+.packs .wide { grid-column: 1 / -1; container-type: normal; margin-top: 34px; }
+.wide .body { height: auto; min-height: 210px; padding: 56px 40% 44px 32px; }
+@media (min-width: 641px) { .wide .body { clip-path: polygon(0% 8px,1% 0px,2% 8px,3% 0px,4% 8px,5% 0px,6% 8px,7% 0px,8% 8px,9% 0px,10% 8px,11% 0px,12% 8px,13% 0px,14% 8px,15% 0px,16% 8px,17% 0px,18% 8px,19% 0px,20% 8px,21% 0px,22% 8px,23% 0px,24% 8px,25% 0px,26% 8px,27% 0px,28% 8px,29% 0px,30% 8px,31% 0px,32% 8px,33% 0px,34% 8px,35% 0px,36% 8px,37% 0px,38% 8px,39% 0px,40% 8px,41% 0px,42% 8px,43% 0px,44% 8px,45% 0px,46% 8px,47% 0px,48% 8px,49% 0px,50% 8px,51% 0px,52% 8px,53% 0px,54% 8px,55% 0px,56% 8px,57% 0px,58% 8px,59% 0px,60% 8px,61% 0px,62% 8px,63% 0px,64% 8px,65% 0px,66% 8px,67% 0px,68% 8px,69% 0px,70% 8px,71% 0px,72% 8px,73% 0px,74% 8px,75% 0px,76% 8px,77% 0px,78% 8px,79% 0px,80% 8px,81% 0px,82% 8px,83% 0px,84% 8px,85% 0px,86% 8px,87% 0px,88% 8px,89% 0px,90% 8px,91% 0px,92% 8px,93% 0px,94% 8px,95% 0px,96% 8px,97% 0px,98% 8px,99% 0px,100% 8px,100% calc(100% - 8px),99% calc(100% - 0px),98% calc(100% - 8px),97% calc(100% - 0px),96% calc(100% - 8px),95% calc(100% - 0px),94% calc(100% - 8px),93% calc(100% - 0px),92% calc(100% - 8px),91% calc(100% - 0px),90% calc(100% - 8px),89% calc(100% - 0px),88% calc(100% - 8px),87% calc(100% - 0px),86% calc(100% - 8px),85% calc(100% - 0px),84% calc(100% - 8px),83% calc(100% - 0px),82% calc(100% - 8px),81% calc(100% - 0px),80% calc(100% - 8px),79% calc(100% - 0px),78% calc(100% - 8px),77% calc(100% - 0px),76% calc(100% - 8px),75% calc(100% - 0px),74% calc(100% - 8px),73% calc(100% - 0px),72% calc(100% - 8px),71% calc(100% - 0px),70% calc(100% - 8px),69% calc(100% - 0px),68% calc(100% - 8px),67% calc(100% - 0px),66% calc(100% - 8px),65% calc(100% - 0px),64% calc(100% - 8px),63% calc(100% - 0px),62% calc(100% - 8px),61% calc(100% - 0px),60% calc(100% - 8px),59% calc(100% - 0px),58% calc(100% - 8px),57% calc(100% - 0px),56% calc(100% - 8px),55% calc(100% - 0px),54% calc(100% - 8px),53% calc(100% - 0px),52% calc(100% - 8px),51% calc(100% - 0px),50% calc(100% - 8px),49% calc(100% - 0px),48% calc(100% - 8px),47% calc(100% - 0px),46% calc(100% - 8px),45% calc(100% - 0px),44% calc(100% - 8px),43% calc(100% - 0px),42% calc(100% - 8px),41% calc(100% - 0px),40% calc(100% - 8px),39% calc(100% - 0px),38% calc(100% - 8px),37% calc(100% - 0px),36% calc(100% - 8px),35% calc(100% - 0px),34% calc(100% - 8px),33% calc(100% - 0px),32% calc(100% - 8px),31% calc(100% - 0px),30% calc(100% - 8px),29% calc(100% - 0px),28% calc(100% - 8px),27% calc(100% - 0px),26% calc(100% - 8px),25% calc(100% - 0px),24% calc(100% - 8px),23% calc(100% - 0px),22% calc(100% - 8px),21% calc(100% - 0px),20% calc(100% - 8px),19% calc(100% - 0px),18% calc(100% - 8px),17% calc(100% - 0px),16% calc(100% - 8px),15% calc(100% - 0px),14% calc(100% - 8px),13% calc(100% - 0px),12% calc(100% - 8px),11% calc(100% - 0px),10% calc(100% - 8px),9% calc(100% - 0px),8% calc(100% - 8px),7% calc(100% - 0px),6% calc(100% - 8px),5% calc(100% - 0px),4% calc(100% - 8px),3% calc(100% - 0px),2% calc(100% - 8px),1% calc(100% - 0px),0% calc(100% - 8px)); } }
+.wide b { font-size: clamp(40px, 6vw, 72px); }
+.wide .w { font-size: 18px; }
+.packs .wide .sprout { left: auto; right: 250px; bottom: 0; width: 116px; translate: none; }
+.wide .band { inset: 0 32px 0 auto; height: auto; width: 180px; padding: 0; background: none; }
+.wide .op { padding: 16px; font-size: 18px; }
+.wide .pk:hover { transform: translateY(-6px); }
 /* первый пакетик уже чуть надорван */
 .peel { position: absolute; left: -1px; top: -1px; width: max(50px, 25cqw); transform-origin: 0 0; filter: drop-shadow(1px 2px 2px rgba(80, 10, 60, .35)); }
 .rip .peel { display: none; }
@@ -223,6 +233,12 @@ html:not(.js) .pop .close, html:not(.js) .chips { display: none; }
   .lead { display: block; margin-top: 22px; }
   .lead p { font-size: 18px; margin-bottom: 18px; }
   .packs { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .packs .wide { margin-top: 46px; }
+  .wide .body { padding: 40px 118px 84px 16px; }
+  .wide .w { font-size: 16px; }
+  .packs .wide .sprout { right: 14px; bottom: 74px; width: 84px; }
+  .wide .band { inset: auto 16px 18px; width: auto; }
+  .wide .op { padding: 13px; }
   .prices { margin-top: 64px; padding: 60px 0; }
   .prices .in > ul > li { grid-template-columns: 1fr auto; gap: 8px 18px; }
   .prices .in > ul > li:nth-child(2) { grid-template-columns: 1fr auto; }
